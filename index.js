@@ -1,4 +1,6 @@
-const { Keypair, Connection } = require("@solana/web3.js");
+const { getAssociatedTokenAddress } = require("@solana/spl-token");
+const { Keypair, Connection, PublicKey } = require("@solana/web3.js");
+const connection = new Connection("https://api.devnet.solana.com");
 
 async function main() {
   const kp = Keypair.fromSecretKey(
@@ -11,13 +13,18 @@ async function main() {
     ]),
   );
 
-  const connection = new Connection("https://api.devnet.solana.com");
-
   const balance = await connection.getBalance(kp.publicKey);
 
   console.log(balance);
+  getTokenBalance(
+    kp.publicKey,
+    new PublicKey("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"),
+  );
 }
 
-async function getTokenBalance() {}
+async function getTokenBalance(publicKey, mintAddress) {
+  const ataAddress = await getAssociatedTokenAddress(publicKey, mintAddress);
+  console.log(ataAddress.toString());
+}
 
 main();
