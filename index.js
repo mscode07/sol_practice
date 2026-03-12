@@ -26,5 +26,4 @@ async function getTokenBalance(publicKey, mintAddress) {
   const ataAddress = await getAssociatedTokenAddress(publicKey, mintAddress);
   console.log(ataAddress.toString());
 }
-
 main();
